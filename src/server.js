@@ -1,0 +1,46 @@
+// const express = require ("express")
+// const dotenv = require("dotenv");
+// dotenv.config();
+// const app = express();
+// const PORT = process.env.PORT;
+// app.listen(PORT,()=>{
+//   console.log(`server is running on port ${PORT}`)
+// })
+
+// app.get("/about",(req,res)=>{
+//     res,send("this is about page");
+// })
+// app.get("/",(req,res)=>{
+//     res.send("home page")
+// })
+
+
+import express from "express"
+import dotenv from "dotenv"
+dotenv.config();
+import connectDB from "../config/db.js"
+import userRoutes from "../routes/userRoutes.js";
+
+
+
+
+const app = express();
+
+app.use(express.json());
+
+connectDB();
+app.use("/api/users",userRoutes)
+
+connectDB()
+const PORT = 5000;
+app.listen(PORT,()=>{
+  console.log(`server is running on port ${PORT}`)
+})
+
+app.get("/about",(req,res)=>{
+    res.send("this is about page");
+})
+app.get("/",(req,res)=>{
+    res.send("home page")
+})
+
