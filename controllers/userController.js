@@ -25,22 +25,22 @@ export const createUser = async (req, res) => {
         });
     }
 }
-// export const getUsers = async (req, res) => {
-//     try {
-//         const users = await User.find();
+export const getAllUsers = async (req, res) => {
+    try {
+        const users = await Auth.find();
 
-//         res.status(200).json({
-//             message: "users fetched successfully",
-//             users: users
-//         });
+        res.status(200).json({
+            message: "Users fetched successfully",
+            users
+        });
 
-//     } catch (error) {
-//         res.status(500).json({
-//             message: "error getting all users",
-//             error: error.message
-//         });
-//     }
-// };
+    } catch (error) {
+        res.status(500).json({
+            message: "Error fetching users",
+            error: error.message
+        });
+    }
+};
 
 export const getUsers = async (req,res) =>{
     try {
@@ -133,6 +133,42 @@ res.status(200).json({
     catch(error){
   res.status(500).json({
             message :"error deleting the user",
+            error:error.message
+        })
+    }
+}
+export const UpdateUser =  async (req,res) =>{
+    try{
+
+const id = req.params.id;
+
+const {name,email,age}= req.body;
+ 
+const user = await User.findByIdAndUpdate(
+    id,
+{name,email,age},
+{
+    new:true
+}
+
+);
+
+if (!user ){
+    return res.status(404).json({
+        message:"user not found "
+    });
+}
+ 
+
+res.status(200).json({
+    message:"user updated successfully",
+    user:user
+})
+    }
+    catch(error){
+
+  res.status(500).json({
+            message :"error updating the user",
             error:error.message
         })
     }
